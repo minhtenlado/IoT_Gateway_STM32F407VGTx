@@ -1,0 +1,45 @@
+(version 1)
+
+# RS485 cach ly (ADM2861E): dong cua phia bus va phia logic cach nhau toi thieu 7.4 mm, tren ca 4 lop
+(rule "RS485_isolation_barrier"
+	(condition "A.hasNetclass('RS485_ISO') && !B.hasNetclass('RS485_ISO')")
+	(constraint clearance (min 7.4mm))
+)
+
+# Tiep diem relay toi mach dieu khien (khoang ho nho nhat la giua chan COM va chan cuon day cua relay)
+(rule "Relay_contact_to_logic"
+	(condition "A.hasNetclass('RELAY_CONTACT') && !B.hasNetclass('RELAY_CONTACT')")
+	(constraint clearance (min 3.2mm))
+)
+
+# Giua cac tiep diem voi nhau (khoang ho nho nhat la giua cac chan domino 5.08 mm)
+(rule "Relay_contact_to_contact"
+	(condition "A.hasNetclass('RELAY_CONTACT') && B.hasNetclass('RELAY_CONTACT')")
+	(constraint clearance (min 2.4mm))
+)
+
+# Mass vo RJ45 (qua tu 2 kV) tach khoi vung do dong GND
+(rule "Chassis_to_GND_pour"
+	(condition "A.NetName == '/Ethernet/CHASSIS_GND' && B.Type == 'Zone'")
+	(constraint clearance (min 1mm))
+)
+
+# U5 (SOT-553): khoang ho giua cac chan cua chinh footprint la 0.15 mm
+(rule "U5_SOT553_pads"
+	(condition "A.memberOfFootprint('U5') && B.memberOfFootprint('U5')")
+	(constraint clearance (min 0.15mm))
+)
+
+# Nut RESET SW1: khong noi chan vao vung GND lop B (chi con 1 nhanh nhiet), chan van noi vao GND o F, In1
+(rule "SW1_no_pour_on_B"
+	(layer "B.Cu")
+	(condition "A.memberOfFootprint('SW1') && B.Type == 'Zone'")
+	(constraint zone_connection none)
+)
+
+# Net in cua relay va domino vuot qua ranh cach ly / mep bo (nha san xuat tu cat bo phan nay)
+(rule "Relay_and_terminal_silkscreen"
+	(layer "F.Silkscreen")
+	(condition "A.memberOfFootprint('K1') || A.memberOfFootprint('K2') || A.memberOfFootprint('K3') || A.memberOfFootprint('K4') || A.memberOfFootprint('J5') || A.memberOfFootprint('J6') || A.memberOfFootprint('J7') || A.memberOfFootprint('J8') || A.memberOfFootprint('J9')")
+	(constraint silk_clearance (min -10mm))
+)

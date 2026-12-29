@@ -1,0 +1,10 @@
+# KiCad: automatic backups, lock files, per-user settings
+.history/
+*-backups/
+~*.lck
+fp-info-cache
+*.kicad_prl
+fabrication-toolkit-options.json
+
+# libopencm3 is downloaded when the firmware is built
+firrmware_STLINKV2/libopencm3/
