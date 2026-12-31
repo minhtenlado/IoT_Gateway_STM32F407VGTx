@@ -1,16 +1,16 @@
-# Thư viện KiCad của STM32F407 IoT Gateway
+# KiCad Library for the STM32F407 IoT Gateway
 
-Thư mục này chứa toàn bộ symbol, footprint và mô hình 3D mà schematic và PCB đang dùng. `sym-lib-table` và `fp-lib-table` ở thư mục gốc trỏ vào đây bằng `${KIPRJMOD}`, nên mở project trên máy khác không cần cài thêm thư viện. Thông tin về bo nằm ở [README chính](../README.md).
+This folder contains every symbol, footprint and 3D model used by the schematic and the PCB. `sym-lib-table` and `fp-lib-table` in the project root point here with `${KIPRJMOD}`, so the project opens on another computer without installing any extra library. For the board itself, see the [main README](../README.md).
 
-| Đường dẫn | Nội dung |
+| Path | Contents |
 | --- | --- |
-| `symbols/IoT_gateway_STM32F407.kicad_sym` | 43 symbol |
-| `footprints/IoT_gateway_STM32F407.pretty/` | 50 footprint |
-| `3dmodels/` | 47 mô hình STEP |
+| `symbols/IoT_gateway_STM32F407.kicad_sym` | 43 symbols |
+| `footprints/IoT_gateway_STM32F407.pretty/` | 50 footprints |
+| `3dmodels/` | 47 STEP models |
 
-## Linh kiện chính
+## Main Components
 
-| Trên bo | Symbol | Footprint |
+| On the board | Symbol | Footprint |
 | --- | --- | --- |
 | U1 | `STM32F103CBTx` | `LQFP-48_7x7mm_P0.5mm` |
 | U3 | `STM32F407VGTx` | `LQFP-100_14x14mm_P0.5mm` |
@@ -44,11 +44,11 @@ Thư mục này chứa toàn bộ symbol, footprint và mô hình 3D mà schemat
 | SW2 | `SW_SPDT` | `SW_Slide_SPDT_Straight_CK_OS102011MS2Q` |
 | BT1 | `Battery_Cell` | `BatteryHolder_Keystone_3034_1x20mm` |
 
-Điện trở, tụ, diode, LED, cầu chì và ferrite dùng symbol chung (`R`, `C`, `D`, `LED`...) với footprint chuẩn theo kích thước.
+Resistors, capacitors, diodes, LEDs, the fuse and ferrite beads use generic symbols (`R`, `C`, `D`, `LED`...) with standard footprints for their size.
 
-File 3D trùng tên với footprint, trừ năm trường hợp:
+Each 3D file has the same name as its footprint, with five exceptions:
 
-| Footprint | File 3D |
+| Footprint | 3D file |
 | --- | --- |
 | `BarrelJack_CUI_PJ-102AH_Horizontal` | `BarrelJack_Horizontal.step` |
 | `RJ45_Hanrun_HR911105A_Horizontal` | `RJ45_HR911105A.step` |
@@ -56,34 +56,34 @@ File 3D trùng tên với footprint, trừ năm trường hợp:
 | `SW_PUSH-12mm` | `SW_PUSH-12mm_Wuerth-430476085716.step` |
 | `VQFN-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm_ThermalVias` | `QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm.step` |
 
-Lỗ bắt vít, fiducial và điểm đo không có mô hình 3D vì không phải linh kiện.
+Mounting holes, fiducials and test points have no 3D model because they are not components.
 
-## Dùng lại trong project khác
+## Using the Library in Another Project
 
-1. Chép thư mục `lib/` vào cạnh file `.kicad_pro` của project đó.
-2. Vào **Preferences > Manage Symbol Libraries**, thẻ **Project Specific Libraries**, thêm `${KIPRJMOD}/lib/symbols/IoT_gateway_STM32F407.kicad_sym`.
-3. Vào **Preferences > Manage Footprint Libraries**, cũng ở thẻ đó, thêm `${KIPRJMOD}/lib/footprints/IoT_gateway_STM32F407.pretty`.
-4. Đặt nickname `IoT_gateway_STM32F407` cho cả hai, vì symbol gọi footprint theo tên này.
+1. Copy the `lib/` folder next to the `.kicad_pro` file of that project.
+2. Open **Preferences > Manage Symbol Libraries**, go to the **Project Specific Libraries** tab and add `${KIPRJMOD}/lib/symbols/IoT_gateway_STM32F407.kicad_sym`.
+3. Open **Preferences > Manage Footprint Libraries**, go to the same tab and add `${KIPRJMOD}/lib/footprints/IoT_gateway_STM32F407.pretty`.
+4. Set the nickname of both to `IoT_gateway_STM32F407`, because the symbols use this name to find their footprints.
 
-Không đổi tên thư mục `lib/`, vì đường dẫn 3D trong footprint là `${KIPRJMOD}/lib/3dmodels/`. Symbol chung như `R`, `C`, `LED` và các connector không gắn sẵn footprint, hãy chọn theo bảng ở trên. Với `ADM2861EBRNZ` cũng phải tự chọn footprint `RN-28-1_ADI-L`.
+Do not rename the `lib/` folder, because the 3D paths in the footprints are `${KIPRJMOD}/lib/3dmodels/`. Generic symbols such as `R`, `C`, `LED` and the connectors have no footprint assigned, so choose one from the table above. For `ADM2861EBRNZ` you also have to assign the `RN-28-1_ADI-L` footprint yourself.
 
-## Khác với thư viện gốc
+## Differences from the Original Libraries
 
-- Via tản nhiệt của ESP32-C3-WROOM-02U (12 via) và LAN8720A (9 via) dùng lỗ 0.3 mm thay vì 0.2 mm.
-- Footprint của ADM2861E bỏ dấu `*` bị in trùng ở chân 1.
-- SW1 và J10 dùng mô hình 3D gần giống có sẵn trong KiCad, vì KiCad không có đúng mô hình của hai footprint này.
-- Footprint filter của connector, domino và LED bỏ phần tên thư viện để khớp với tên thư viện chung ở đây.
+- The thermal vias of the ESP32-C3-WROOM-02U (12 vias) and the LAN8720A (9 vias) use 0.3 mm holes instead of 0.2 mm.
+- The ADM2861E footprint no longer has the `*` mark that was printed twice at pin 1.
+- SW1 and J10 use similar 3D models from the KiCad library, because KiCad has no exact model for these two footprints.
+- The footprint filters of the connectors, screw terminals and LEDs have no library name in them, so they match the single library used here.
 
-## Nguồn và giấy phép
+## Sources and Licenses
 
-| Thành phần | Nguồn | Giấy phép |
+| Item | Source | License |
 | --- | --- | --- |
-| Symbol, footprint, STEP của ADM2861E | Ultra Librarian | Theo điều khoản của Ultra Librarian |
-| Symbol, footprint của TS-1187A-B-A-B | SnapEDA | Theo điều khoản của SnapEDA |
-| `USB_C_Receptacle_HRO_TYPE-C-31-M-12.step` | [ebastler/marbastlib](https://github.com/ebastler/marbastlib), file gốc `CON_TYPE-C-31-M-12.step`, chỉ đổi tên | [CERN-OHL-P v2](https://github.com/ebastler/marbastlib/blob/main/LICENSE) |
-| `SW_TS-1187A-B-A-B.step` | [MaloufSleep/ME-ESP8266](https://github.com/MaloufSleep/ME-ESP8266), file gốc `TS-1187A-B-A-B.step`, chỉ đổi tên | MIT, nội dung bên dưới |
-| `RJ45_HR911105A.step` | Vẽ đơn giản theo kích thước footprint của KiCad, cao 13.4 mm. Chỉ để xem vị trí, không dùng để kiểm tra lắp vỏ | Thuộc project này |
-| Phần còn lại | Thư viện chuẩn KiCad 10 | CC-BY-SA 4.0 kèm [ngoại lệ cho thiết kế điện tử](https://www.kicad.org/libraries/license/) |
+| ADM2861E symbol, footprint, STEP | Ultra Librarian | Terms of Ultra Librarian |
+| TS-1187A-B-A-B symbol, footprint | SnapEDA | Terms of SnapEDA |
+| `USB_C_Receptacle_HRO_TYPE-C-31-M-12.step` | [ebastler/marbastlib](https://github.com/ebastler/marbastlib), original file `CON_TYPE-C-31-M-12.step`, only renamed | [CERN-OHL-P v2](https://github.com/ebastler/marbastlib/blob/main/LICENSE) |
+| `SW_TS-1187A-B-A-B.step` | [MaloufSleep/ME-ESP8266](https://github.com/MaloufSleep/ME-ESP8266), original file `TS-1187A-B-A-B.step`, only renamed | MIT, text below |
+| `RJ45_HR911105A.step` | Simplified shape drawn from the dimensions of the KiCad footprint, 13.4 mm high. It only shows the position; do not use it to check the fit of an enclosure | Part of this project |
+| Everything else | Standard KiCad 10 libraries | CC-BY-SA 4.0 with the [exception for electronic designs](https://www.kicad.org/libraries/license/) |
 
 ### MIT License (SW_TS-1187A-B-A-B.step)
 
